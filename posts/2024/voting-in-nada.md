@@ -25,7 +25,7 @@ Let us first define the voting systems we are aiming at. Currently, PyNada does 
 **Definition:** Each voter votes for their preferred candidate. They assign a score of 2 to their preferred candidate and a score of 1 to all others.
 
 >🤓 More specifically, we have the following  constraints:
->1. Vote $v_i = (c_1, c_2)$ where $c_j \in \{1,2\}$ and $c_1 + c_2 = 3$, for all $i\in[2]$.
+>1. Vote $v_i = (c_1, c_2)$ where $`c_j \in \{1,2\}`$ and $c_1 + c_2 = 3$, for all $i\in[2]$.
 >2. Candidate winner: $\text{arg max} (C_1, C_2) = \text{arg max}(\sum v_i)$.
 
 #### Range vote
@@ -33,7 +33,7 @@ Let us first define the voting systems we are aiming at. Currently, PyNada does 
 **Definition:** Each voter gives a score, ranging from 1 to a public predetermined value L, to each candidate. They assign a higher score to their preferred candidates.
 
 >🤓 More specifically, we have the following constraints:
->1. Vote $v_i = (c_1, c_2)$ where $c_j \in \{1,\ldots, L\}$ for all $i\in[2]$.
+>1. Vote $v_i = (c_1, c_2)$ where $`c_j \in \{1,\ldots, L\}`$ for all $i\in[2]$.
 >2. Candidate winner: $\text{arg max} (C_1, C_2) = \text{arg max} (\sum v_i)$.
 
 #### Approval vote
@@ -41,7 +41,7 @@ Let us first define the voting systems we are aiming at. Currently, PyNada does 
 **Definition:** Each voter approves up to K candidates. They assign a score of 2 to up to K candidates and a score of 1 to all others.
 
 >🤓 More specifically, we have the following constraints for a scenario where there are 4 candidates and $K=2$:
->1. Vote $v_i = (c_1, c_2, c_3, c_4)$ where $c_j\in\{1,2\}$ and $c_1 + c_2 + c_3 + c_4 = 6\,\, (= K*2 + (4-K)).$   
+>1. Vote $v_i = (c_1, c_2, c_3, c_4)$ where $`c_j\in\{1,2\}`$ and $`c_1 + c_2 + c_3 + c_4 = 6\,\, (= K*2 + (4-K)).`$   
 >2. $K$ candidates win: $\text{arg max} (C_1, C_2, C_3, C_4) = \text{arg max} (\sum v_i)$.
 
 #### Veto vote
@@ -49,7 +49,7 @@ Let us first define the voting systems we are aiming at. Currently, PyNada does 
 **Definition:** Each voter chooses his least preferred candidate. They assign a score of 1 to their least preferred candidate and a score of 2 to all others.
 
 >🤓 More specifically, we have the following constraints:
->1. Vote $v_i = (c_1, c_2)$ where $c_j \in \{1,2\}$ and $c_1 + c_2 = 3$, for all $i\in[2]$. Note that this system is only equivalent to the Plurality system in the two candidate setting.
+>1. Vote $v_i = (c_1, c_2)$ where $`c_j \in \{1,2\}`$ and $c_1 + c_2 = 3$, for all $i\in[2]$. Note that this system is only equivalent to the Plurality system in the two candidate setting.
 >2. Candidate winner: $\text{arg max} (C_1, C_2) = \text{arg max} (\sum v_i)$.
 
 #### Borda vote
@@ -57,7 +57,7 @@ Let us first define the voting systems we are aiming at. Currently, PyNada does 
 **Definition:** Each voter ranks the candidates in preferred order. For M candidates, the most favourite candidate is assigned the score M and the least favourite is assigned 1.
 
 >🤓 More specifically, we have the following constraints when $M=4$:
->1. Vote $v_i = (c_1, c_2, c_3, c_4)$ where $c_j\in\{1, 2, 3, 4\}$ and $c_k ≠ c_l$ $\forall i≠j$.
+>1. Vote $v_i = (c_1, c_2, c_3, c_4)$ where $`c_j\in\{1, 2, 3, 4\}`$ and $c_k ≠ c_l$ $\forall i≠j$.
 >2. Candidate winner: $\text{arg max} (C_1, C_2) = \text{arg max} (\sum v_i)$.
 
 Each voting system have their constraints and can be applied to different scenarios. In the following sections, we will explore how these can be executed by a PyNada program.
@@ -386,12 +386,12 @@ Each type of voting system has different ways to identify input soundness. For t
 
 We recall that the plurality voting system requires the following constraint for $M$ candidates:
 
-- Vote $v_i = (c_1, \dots, c_M)$ where $c_j \in \{1,2\}$ and $c_1 + \ldots + c_M = M + 1$.
+- Vote $v_i = (c_1, \dots, c_M)$ where $`c_j \in \{1,2\}`$ and $c_1 + \ldots + c_M = M + 1$.
 
 This requires us to check two rules:
 
 1. Check sum: for every voter $v_i$, the addition of its votes must be exactly $M+1$
-2. Check product: every $c_j\in\{1,2\}$. We can check this by computing the expression $(1-c_j)\times(2-c_j)$ and check if it is equal to zero. The above expression is equal to zero if and only if $c_j\in\{1,2\}$.
+2. Check product: every $`c_j\in\{1,2\}`$. We can check this by computing the expression $(1-c_j)\times(2-c_j)$ and check if it is equal to zero. The above expression is equal to zero if and only if $`c_j\in\{1,2\}`$.
 
 For three voters and following the notation of Program 1, we code the checks as follows:
 

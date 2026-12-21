@@ -38,7 +38,7 @@ y := A\cdot z - c_{poly}\cdot T, \tag{1}
 $$
 
 
-where $A$ is a $9\times 9$ matrix of polynomials, $z$ is a signature components, $c_{poly}$ is its challenge polynomial, and $T$ is a rounded and scaled public-key vector. The verifier, in step 5, computes the commitment vector $w':= \text{Round}(y) + h$, using the signature hint $h$, and then reconstructs  $c'_{hash}=\mathsf{ChalHash}(w', \mu)$. Here $\mu$ binds together the full public key and message and $c_{hash}$ is the signature’s challenge digest. 
+where $A$ is a $9\times 9$ matrix of polynomials, $z$ is a signature components, $c_{poly}$ is its challenge polynomial, and $T$ is a rounded and scaled public-key vector. The verifier, in step 5, computes the commitment vector $w':= \text{Round}(y) + h$, using the signature hint $h$, and then reconstructs  $`c'_{hash}=\mathsf{ChalHash}(w', \mu)`$. Here $\mu$ binds together the full public key and message and $c_{hash}$ is the signature’s challenge digest. 
 
 #### Multi-STARK verification
 
@@ -85,11 +85,11 @@ We start by checking how many signatures can be batched together in a single STA
 
 *Figure 4: Direct-batch proving costs under leanVM. Proof size (top left), proving time (top right), and peak prover memory (bottom) as the batch grows.*
 
-As we can see in the above figure, for the four alternative signatures analyzed, we were able to batch together **32 Falcon**, **6 ML-DSA**, **1 standard Raccoon** and **(at least) 100 FORS signatures**. The cap on the first three schemes is related to the committed witness cap at $2^{28}$ words as depicted below in Figure 5.
+As we can see in the above figure, for the four alternative signatures analyzed, we were able to batch together **32 Falcon**, **6 ML-DSA**, **1 standard Raccoon** and **(at least) 100 FORS signatures**. The cap on the first three schemes is related to the committed witness cap at $`2^{28}`$ words as depicted below in Figure 5.
 
 ![capacity-efficiency](../../assets/eip-8288-signature-aggregation/05.png)
 
-*Figure 5: Witness capacity and proving cost per signature under leanVM. The left panel shows the fraction of the $2^{28}$-word witness budget used; the right shows proving time divided by batch size.*
+*Figure 5: Witness capacity and proving cost per signature under leanVM. The left panel shows the fraction of the $`2^{28}`$-word witness budget used; the right shows proving time divided by batch size.*
 
 It is interesting to observe that the largest batch is not always the best operating point. Falcon's witness jumps from about 145 million words at 28 signatures to 243 million at 29. This also justifies the the proving per signature jump as shown in Figure 5. The same jump applies to ML-DSA-44 between 3 and 4 signatures.
 

@@ -132,7 +132,7 @@ Let's see how the child key derivation function (CKD) we mentioned above and def
 Let's set some notation for clarity. We denote the raw parent key as $k_{par}$, the raw parent chaincode as $c_{par}$ and index as *i*. With that in mind we can define the internal hardened function $\mathsf{CKD_{int}}((k_{par}, c_{par}), i) \to (k_i, c_i)$ as follows:
 
 1. Check whether $i \geq 2^{31}$ (whether the child is a hardened key), output error otherwise.
-2. Let $I = \mathsf{HMAC-SHA512}(\mathsf{key} = c_{par},\, \mathsf{data} = \texttt{0x00} || k_{par} || i)$.
+2. Let $`I = \mathsf{HMAC-SHA512}(\mathsf{key} = c_{par},\, \mathsf{data} = \texttt{0x00} || k_{par} || i)`$.
 3. Split *I* into two 32-byte sequences, $I_L$ and $I_R$.
 4. Output: $(k_i, c_i) = (I_L, I_R)$
 

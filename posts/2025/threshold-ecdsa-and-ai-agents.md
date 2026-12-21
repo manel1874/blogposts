@@ -16,7 +16,7 @@ A signature scheme is a cryptographic primitive that allows one to verify the au
 
 ### ECDSA
 
-ECDSA (Elliptic Curve Digital Signature Algorithm) is the most widely used signing scheme in web3, being deployed in 74 out of the top 100 cryptocurrencies [<sup>3</sup>](#references) as a mechanism to authorize transactions. We recall that ECDSA is parametrized by an elliptic curve over a finite field and defined by a triple $(G,g,q)$, where $G$ is an additive subgroup of points in the curve with prime order $q$ and generator $g$. Given a message $M$, secret key $x$, and random nonce $k$ in $\mathbb{Z}^*_q$, the ECDSA signature is a pair $(r, s) \in \mathbb{Z}^*_q$ where $s = k \cdot (H(M) + x \cdot r)$, for a cryptographic hash function $H$, and $r$ is the $x$-coordinate of the point $R = g^{k^{-1}}$.
+ECDSA (Elliptic Curve Digital Signature Algorithm) is the most widely used signing scheme in web3, being deployed in 74 out of the top 100 cryptocurrencies [<sup>3</sup>](#references) as a mechanism to authorize transactions. We recall that ECDSA is parametrized by an elliptic curve over a finite field and defined by a triple $(G,g,q)$, where $G$ is an additive subgroup of points in the curve with prime order $q$ and generator $g$. Given a message $M$, secret key $x$, and random nonce $k$ in $`\mathbb{Z}^*_q`$, the ECDSA signature is a pair $`(r, s) \in \mathbb{Z}^*_q`$ where $s = k \cdot (H(M) + x \cdot r)$, for a cryptographic hash function $H$, and $r$ is the $x$-coordinate of the point $R = g^{k^{-1}}$.
 
 ## Threshold signatures
 
